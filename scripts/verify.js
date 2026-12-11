@@ -5,6 +5,7 @@ const DIST_DIR = path.resolve(__dirname, "..", "dist");
 const requiredFiles = [
   "index.html",
   "about/index.html",
+  "privacy-policy/index.html",
   "404.html",
   "digital-electronics/index.html",
   "arduino/index.html",

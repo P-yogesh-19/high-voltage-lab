@@ -205,6 +205,7 @@ function renderLayout({
           <h3 class="footer-title">Resources</h3>
           <ul class="footer-links">
             <li><a href="${urlFor("/about/")}">About High Voltage Lab</a></li>
+            <li><a href="${urlFor("/privacy-policy/")}">Privacy Policy</a></li>
             <li><a href="${urlFor("/rss.xml")}">RSS Feed</a></li>
             <li><a href="${urlFor("/sitemap.xml")}">XML Sitemap</a></li>
           </ul>
@@ -673,11 +674,54 @@ function render404Page() {
   });
 }
 
+function renderPrivacyPage() {
+  const content = `
+  <article class="article-container">
+    <div class="breadcrumbs">
+      <a href="${urlFor("/")}">Home</a> <span>/</span> <span>Privacy Policy</span>
+    </div>
+    <header class="article-header">
+      <h1>Privacy Policy — <span style="color:var(--yellow);">${esc(config.siteName)}</span></h1>
+      <p class="hero-sub">Last updated: ${new Date().toISOString().slice(0, 10)}</p>
+    </header>
+    <div class="prose">
+      <h2>1. Information We Collect</h2>
+      <p>
+        <strong>${esc(config.siteName)}</strong> is a free educational website. We do not require user accounts or collect personal information directly on this static site.
+      </p>
+      <h2>2. Analytics &amp; Cookies (Google Analytics)</h2>
+      <p>
+        We use Google Analytics (GA4) to understand which electronics tutorials are most helpful to students (such as page views and general device/country statistics). Google Analytics may set cookies in your browser. You can opt out anytime using browser cookie settings or the Google Analytics Opt-out Browser Add-on.
+      </p>
+      <h2>3. Advertising (Google AdSense)</h2>
+      <p>
+        We may display advertisements served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. You can opt out of personalized advertising by visiting Google's Ads Settings.
+      </p>
+      <h2>4. Embedded YouTube Videos</h2>
+      <p>
+        Tutorials include embedded YouTube videos using privacy-enhanced mode (<code>youtube-nocookie.com</code>), which only loads when you click play.
+      </p>
+      <h2>5. Contact Us</h2>
+      <p>
+        For questions or feedback, reach out via our <a href="${esc(config.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube channel</a> or <a href="${esc(config.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram (${esc(config.instagramHandle)})</a>.
+      </p>
+    </div>
+  </article>`;
+
+  return renderLayout({
+    title: `Privacy Policy | ${config.siteName}`,
+    description: `Privacy Policy for ${config.siteName} covering Google Analytics, Google AdSense cookies, and embedded YouTube videos.`,
+    canonicalPath: "/privacy-policy/",
+    content,
+  });
+}
+
 module.exports = {
   renderHomePage,
   renderCategoryPage,
   renderPostPage,
   renderAboutPage,
+  renderPrivacyPage,
   render404Page,
   urlFor,
   absUrl,

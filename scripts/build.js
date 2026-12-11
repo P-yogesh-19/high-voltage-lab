@@ -9,6 +9,7 @@ const {
   renderCategoryPage,
   renderPostPage,
   renderAboutPage,
+  renderPrivacyPage,
   render404Page,
   urlFor,
   absUrl,
@@ -168,6 +169,7 @@ function buildSitemap(posts) {
   const urls = [
     { loc: absUrl("/"), priority: "1.0", changefreq: "weekly" },
     { loc: absUrl("/about/"), priority: "0.7", changefreq: "monthly" },
+    { loc: absUrl("/privacy-policy/"), priority: "0.5", changefreq: "yearly" },
     ...config.categories.map((c) => ({
       loc: absUrl(`/${c.slug}/`),
       priority: "0.8",
@@ -277,8 +279,9 @@ function build() {
     writeOut(`${post.category}/${post.slug}/index.html`, renderPostPage(post, related));
   }
 
-  // 4. About & 404
+  // 4. About, Privacy Policy & 404
   writeOut("about/index.html", renderAboutPage());
+  writeOut("privacy-policy/index.html", renderPrivacyPage());
   writeOut("404.html", render404Page());
 
   // 5. SEO & Feed files
