@@ -1,0 +1,14 @@
+{
+  "name": "high-voltage-lab-blog",
+  "version": "1.0.0",
+  "description": "High Voltage Lab — Learn electronics the simple way. Static blog & SEO-optimized electronics education platform.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/dev.js",
+    "verify": "node scripts/verify.js"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.0"
+  }
+}
