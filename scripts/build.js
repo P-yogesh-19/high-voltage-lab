@@ -279,9 +279,10 @@ function build() {
     writeOut(`${post.category}/${post.slug}/index.html`, renderPostPage(post, related));
   }
 
-  // 4. About, Privacy Policy & 404
+  // 4. About, Privacy Policy, Google Verification & 404
   writeOut("about/index.html", renderAboutPage());
   writeOut("privacy-policy/index.html", renderPrivacyPage());
+  writeOut("googlebf1f49175b79f3a1.html", "google-site-verification: googlebf1f49175b79f3a1.html\n");
   writeOut("404.html", render404Page());
 
   // 5. SEO & Feed files

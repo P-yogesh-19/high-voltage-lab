@@ -36,7 +36,7 @@ function walkHtml(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) results.push(...walkHtml(full));
-    else if (entry.name.endsWith(".html")) results.push(full);
+    else if (entry.name.endsWith(".html") && !entry.name.startsWith("google")) results.push(full);
   }
   return results;
 }
